@@ -37,8 +37,6 @@ Overrides can be added to scripts/lint_loc.py with justification.
 
 ## Code Style
 
-- See `docs/style/rust-design.md` when creating new types or modules
-- See `docs/style/rust-impl.md` when implementing functions
 - snafu for errors (with `#[snafu(module)]`), bon for builders
 - Conventional commits: `feat: description` or `fix: description`
 
