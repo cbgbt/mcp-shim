@@ -18,14 +18,16 @@ If you must use cargo, run ALL cargo commands with '-q' for quiet -- only emits 
 
 ```
 src/
-├── lib.rs           # Public API: FILL THIS IN
-└── main.rs
+├── lib.rs           # Core shim logic: run(), stdio forwarding, signal handling
+└── main.rs          # CLI entry point
 tests/
-└── integration.rs   # MCP client integration tests (#[ignore])
+└── integration.rs   # Integration tests (#[ignore])
 ```
 
 ### Module Responsibilities
 
+- `lib.rs`: Spawns child process in its own process group, forwards stdio, kills process group on stdin EOF or signal
+- `main.rs`: Parses args and calls `mcp_shim::run()`
 
 ### File Size Lint
 
@@ -42,6 +44,5 @@ Overrides can be added to scripts/lint_loc.py with justification.
 
 ## Error Handling
 
-- Each module has its own error type (e.g., `ResolveVersionError`, `ExtractError`)
 - Use snafu context selectors imported inside functions: `use error_name::*;`
 - Display messages describe what failed, not how to fix it
