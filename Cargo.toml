@@ -1,0 +1,12 @@
+[package]
+name = "mcp-shim"
+version = "0.1.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "An MCP server process wrapper which kills the underlying process on stdin closure."
+repository = "https://github.com/cbgbt/mcp-shim"
+readme = "README.md"
+keywords = ["mcp"]
+categories = ["development-tools"]
+
+[dependencies]
