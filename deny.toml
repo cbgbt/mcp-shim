@@ -26,6 +26,7 @@ highlight = "all"
 skip = [
     # Transitive deps with version splits across rmcp/bon/tokio ecosystem
     { crate = "darling", reason = "bon and rmcp-macros use different versions" },
+    { crate = "unicode-width", reason = "miette transitive dep version split" },
     { crate = "darling_core", reason = "bon and rmcp-macros use different versions" },
     { crate = "darling_macro", reason = "bon and rmcp-macros use different versions" },
     { crate = "windows-core", reason = "transitive dep version split" },
